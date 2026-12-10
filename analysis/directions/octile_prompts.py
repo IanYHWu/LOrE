@@ -1,4 +1,4 @@
-"""Prompts for two-pass, segment-level direction annotation.
+"""Prompts for two-pass, segment-level direction annotation (and pass 2 alone for LOrE rounds).
 
 The reasoning trace is split into consecutive equal-token segments (eight by default) and each
 segment is annotated in two calls:
@@ -68,22 +68,19 @@ PASS1_USER = """# PROBLEM
 List the directions in the current segment, in order."""
 
 
-PASS2_SYSTEM_PROMPT = r"""You are classifying the directions of a chain of thought on a mathematical problem.
-
-The chain of thought is split into consecutive segments of equal length, given to you one at a time.
-The directions in the current segment have already been identified and numbered. Give each numbered
-direction exactly one of three roles. Do not add, remove, merge, or split directions.
-
-- new_approach: a new direction of work, aimed at tackling the problem from scratch with a new
+# Role definitions and decision rule shared by pass 2 (CoT segments) and the LOrE round labeler
+# (``make_round_prompt``), so both label directions by exactly the same standard.
+ROLE_DEFINITIONS = r"""- new_approach: a new direction of work, aimed at tackling the problem from scratch with a new
   approach, or making progress on a subproblem using a new strategy or idea. Includes introducing new
   techniques, lemmas, problem-solving strategies and approaches, or introducing new subgoals.
 - continuation: a direction that carries out or refines a previous direction and its results without
   introducing a new strategy, idea or technique. Includes directions for fixing errors, completing
   proofs, tightening arguments, or otherwise executing on the obvious next steps of an existing
   direction.
-- verification: checking, stress-testing, validating, or refuting prior work.
+- verification: checking, stress-testing, validating, or refuting prior work."""
 
-HOW TO DECIDE
+
+ROLE_DECISION_RULES = r"""HOW TO DECIDE
 Ask these questions in order and stop at the first yes:
 1. Is the direction checking, testing, or trying to refute a claim, construction, or calculation that
    already exists in earlier work? Then it is verification.
@@ -103,7 +100,21 @@ CLARIFICATIONS
   It is new_approach if the approach is new, or continuation if it is already in play. Checking it after
   it has been developed is verification.
 - If a direction contains several ideas and at least one of them is new, label it new_approach.
-- When a direction both extends earlier work and brings in a genuinely new idea, label it new_approach.
+- When a direction both extends earlier work and brings in a genuinely new idea, label it new_approach."""
+
+
+PASS2_SYSTEM_PROMPT = (
+    r"""You are classifying the directions of a chain of thought on a mathematical problem.
+
+The chain of thought is split into consecutive segments of equal length, given to you one at a time.
+The directions in the current segment have already been identified and numbered. Give each numbered
+direction exactly one of three roles. Do not add, remove, merge, or split directions.
+
+"""
+    + ROLE_DEFINITIONS
+    + "\n\n"
+    + ROLE_DECISION_RULES
+    + r"""
 
 EARLIER DIRECTIONS
 You are given the directions from earlier segments with their roles. Use them, and the segment text,
@@ -113,6 +124,7 @@ to every direction in the segment.
 
 Lines of the form <<< ... >>> mark the start of a new model call within a harness; they are not
 reasoning. A new call is not by itself a new direction: judge the work that follows it."""
+)
 
 
 PASS2_USER = """# PROBLEM
@@ -166,4 +178,62 @@ def make_pass2_prompt(
         k=segment,
         chunk=chunk_text,
         numbered_directions=numbered,
+    )
+
+
+# ----- LOrE orchestrator directions: pass 2 only ------------------------------------------------
+# In a LOrE run the directions are explicit: in every round the orchestrator hands each executor one
+# direction brief. Those briefs are the directions, so pass 1 (finding directions) is skipped and only
+# pass 2 runs, one call per round, with the same role definitions and decision rule as above.
+ROUND_SYSTEM_PROMPT = (
+    r"""You are classifying the directions proposed by an orchestrator working on a mathematical problem.
+
+The orchestrator works in rounds. In each round it assigns several directions, each a brief handed
+to a separate executor; the executors of a round run in parallel. Directions are named
+"Exploration Rx", where R is the round (starting from 0) and x is the slot (a, b, c, ...), and a brief
+may refer to earlier explorations by these names. You see the briefs only, not the executors' work.
+
+You are given one round at a time. Each brief in the current round is one direction; they have
+already been numbered. Give each numbered direction exactly one of three roles. Do not add, remove,
+merge, or split directions.
+
+"""
+    + ROLE_DEFINITIONS
+    + "\n\n"
+    + ROLE_DECISION_RULES
+    + r"""
+
+EARLIER DIRECTIONS
+You are given the directions from earlier rounds with their roles. Use them to decide whether each
+idea is new or already in play. Returning to an earlier approach is continuation, unless it comes back
+with a new idea; then it is new_approach. Directions in the same round are proposed in parallel: judge
+each one against the earlier rounds, not against the other directions of its round. Apply the same
+standard to every direction in the round."""
+)
+
+
+ROUND_USER = """# PROBLEM
+{problem}
+
+# DIRECTIONS FROM EARLIER ROUNDS (with roles)
+{earlier_with_roles}
+
+# DIRECTIONS IN THE CURRENT ROUND (round {r})
+{numbered_directions}
+
+Give one role for each numbered direction, in the same order."""
+
+
+def make_round_prompt(
+    *, problem: str, prior: list[dict[str, Any]], round_idx: int, directions: list[dict[str, Any]]
+) -> str:
+    """User prompt for one LOrE round. ``prior`` and ``directions`` hold ``id``/``text`` (+ ``role``)."""
+    earlier = (
+        "\n\n".join(f"[{d['id']}, {d['role']}] {d['text']}" for d in prior)
+        if prior
+        else "(none: this is the first round)"
+    )
+    numbered = "\n\n".join(f"{i}. [{d['id']}] {d['text']}" for i, d in enumerate(directions, 1))
+    return ROUND_USER.format(
+        problem=problem, earlier_with_roles=earlier, r=round_idx, numbered_directions=numbered
     )

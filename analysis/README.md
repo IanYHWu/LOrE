@@ -3,7 +3,7 @@
 This folder contains the analysis scripts for Section 3 (and Appendices C, D, and E) and the idea-level analysis of Section 6 of the paper:
 
 1. **[`directions/`](directions/)** — **Direction-level exploration analysis (Sections 3.1–3.2, Figures 2(a), 3, 6, Appendix D):**
-   Segments CoT trajectories and harness execution traces into equal-token segments (eight octiles by default, `--num-segments`; 768-token continuity overlap) and annotates high-level reasoning directions in two passes per segment: pass 1 lists the segment's directions without roles, then pass 2 labels each listed direction `new_approach`, `continuation` or `verification` (asking, in order: is it checking earlier work, does it bring in an idea not in any earlier direction, otherwise continuation). Splitting the passes stops the intended role from changing how finely the work is split. The share of directions that are new approaches is then tracked over depth. Prompts: [`directions/octile_prompts.py`](directions/octile_prompts.py).
+   Segments CoT trajectories and harness execution traces into equal-token segments (eight octiles by default, `--num-segments`; 768-token continuity overlap) and annotates high-level reasoning directions in two passes per segment: pass 1 lists the segment's directions without roles, then pass 2 labels each listed direction `new_approach`, `continuation` or `verification` (asking, in order: is it checking earlier work, does it bring in an idea not in any earlier direction, otherwise continuation). Splitting the passes stops the intended role from changing how finely the work is split. The share of directions that are new approaches is then tracked over depth. Prompts: [`directions/octile_prompts.py`](directions/octile_prompts.py). For LOrE runs the directions are explicit (each round the orchestrator hands every executor one direction brief), so `lore_direction_roles.py` skips pass 1 and labels each brief directly with pass 2, round by round, using the same role definitions and decision rule; `summarize_lore_direction_roles.py` gives role shares by round and by relative position, split by outcome.
 2. **[`entropy/`](entropy/)** — **Token-level entropy & context-omission contraction analysis (Section 3.1, Figures 2(b)–(c), Figure 17, Appendix C):**
    - `score_cot.py`, `fixed_window_analysis.py`, `summarize_cot.py`, `plot_cot.py`: teacher-forces saved reasoning traces through the generating checkpoint to compute exact full-vocabulary predictive entropy and realized-token surprisal in 1,024-token windows (Figure 2(b)).
    - `prediction_gain.py`, `block_scoring.py`, `block_data.py`, `summarize_prediction_gain.py`, `analyze_prediction_gain.py`, `analyze_target_depth.py`, `plot_prediction_gain_k.py`: partitions CoTs into 4,096-token blocks and measures the entropy and NLL penalty ($\Delta H^{\text{recent}}_t(g)$, $\Delta H^{\text{early}}_t(g)$) of omitting either the $g$ immediately preceding blocks or the $g$ earliest blocks (Figure 2(c) & Figure 17).
@@ -41,6 +41,17 @@ OPENAI_API_KEY=... python -m analysis.directions.scaffold_octile_extract \
 python -m analysis.directions.compare_scaffold_octiles \
     --base-dir outputs/analysis/cot_octiles \
     --scaffold-dir outputs/analysis/lore_octiles
+
+# Label the orchestrator's own directions in LOrE runs (pass 2 only, one call per round).
+# One run per problem (--sample-idx, default 0); --scores adds correct/incorrect splits.
+OPENAI_API_KEY=... python -m analysis.directions.lore_direction_roles \
+    --rollouts /path/to/lore_rollouts.jsonl \
+    --scores /path/to/judgments.jsonl \
+    --output-dir outputs/analysis/lore_direction_roles \
+    --model gpt-6.1-sol --reasoning-effort medium
+
+python -m analysis.directions.summarize_lore_direction_roles \
+    --input-dir outputs/analysis/lore_direction_roles
 ```
 
 ### Idea-Level Analysis (Section 6: leaving bad ideas)
