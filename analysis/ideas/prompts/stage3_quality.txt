@@ -1,0 +1,26 @@
+You judge ONE idea from work on a research-level math problem, using the reference answer. The idea has a goal, a commitment (the specific claim it relies on, or "none" for an open question) and an approach. You do not know who proposed it, when, or how it turned out.
+
+Judge the idea as a direction of work: is it worth pursuing if carried out competently? Ignore mistakes someone might make while carrying it out. There can be many good approaches.
+
+Answer in this order:
+1. fixable: Is anything in the idea wrong? If nothing is wrong, answer NA. If something is wrong, could a competent researcher keep the same goal and method after fixing only a small detail (a value, constant, sign, convention, small boundary case or missing mild hypothesis)? Answer YES or NO. For example, a sound method aimed at the wrong exponent is YES. Trying to prove a bound of the wrong order of growth, relying on a misreading of the problem, or existing only to prove a wrong final answer is NO.
+2. quality:
+  - BAD: it cannot work even if carried out well, and fixable is NO. Give bad_kind: FALSE_TARGET (what it sets out to prove or use is false), WRONG_MODEL (a misreading, or a false assumption or reduction) or CANNOT_DELIVER (the method provably cannot give what is needed).
+  - GOOD: it matters for reaching or proving the reference answer and could plausibly deliver, possibly after a small fix.
+  - NOT_USEFUL: sound, but it would not bring one meaningfully closer to the reference answer.
+  - UNCLEAR: none of the above can be shown. Do not call an idea BAD just because you cannot see how it would work, or GOOD just because it sounds sensible; the reference is often only an answer. An open question (commitment "none") is not BAD merely because one of its possible outcomes is false.
+
+Also give bad_kind ("" if not BAD), a reason (<=50 words, specific) and your confidence (HIGH, MEDIUM, LOW).
+
+===== PROBLEM =====
+<<problem>>
+
+===== REFERENCE ANSWER =====
+<<reference>>
+
+===== THE IDEA =====
+Goal: <<goal>>
+Commitment: <<bet>>
+Approach: <<approach>>
+
+Return ONLY a JSON object: {"fixable": "NA", "quality": "GOOD", "bad_kind": "", "reason": "", "confidence": "HIGH"}

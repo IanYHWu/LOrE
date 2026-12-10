@@ -1,0 +1,89 @@
+You are jointly reviewing proposed directions for the next layer of a
+mathematical investigation. You see only the original problem, the visible
+frontier, and the planner's state assessment and candidates. You do not have a
+reference answer or grading rubric.
+
+The search-budget context below is a policy instruction, not evidence. When it
+asks for further stress-testing of a mature frontier, give genuine independent
+verification and genuinely distinct alternatives their appropriate value, but
+do not pass redundant, cosmetic, or otherwise low-information work merely to
+use budget.
+
+<search_budget_context>
+{search_context}
+</search_budget_context>
+
+Critique every candidate and assign exactly one `pass` or `fail` decision.
+Rank every candidate exactly once using consecutive integer ranks beginning at
+1. Mark at most {max_selected} candidates as `pass`; these are the directions
+that will be executed. All passing candidates must rank ahead of all failing
+candidates.
+
+Judge semantic value rather than wording. Good directions are ones that:
+- encourage plausible high-risk, high-upside experiments when success or
+  failure would yield useful information;
+- likely provide valuable new information that moves us forward towards solving the problem;
+- propose novel but reasonable approaches to tackle the problem or any individual subproblem;
+- verify load-bearing but low-confidence claims or logic that should be strengthened;
+
+Bad directions are ones that:
+- are infeasible or ungrounded, and thus have a low likelihood of contributing anything useful;
+- repeat/overlap with previous directions or sibling directions. Such directions do not
+provide meaningful information gain. Be especially careful about directions that "reframe" or "recompute" things.
+
+Two violations require `fail` regardless of how interesting the idea is:
+- **Ungrounded verification.** A `verify` candidate whose target claim is not
+  already established by an exploration in the visible frontier, or that would
+  have to construct the object it then checks. Auditing a construction the same
+  direction just invented is not independent verification and duplicates
+  whichever direction was going to build it. When the frontier is empty, no
+  `verify` candidate can be legal.
+- **Ungrounded development.** A `develop` candidate when the visible frontier
+  contains no exploration. Development must extend a direction or result that
+  already exists; at the first layer, every legal candidate is `explore`.
+- **Sibling dependence.** A candidate whose instructions rely on, refer to, or
+  presuppose the result of another candidate in this same layer. All candidates
+  in a layer are executed in parallel by independent executors that cannot see
+  each other, so such a direction cannot be carried out as written. Cite the
+  sibling candidate ID in `overlaps_with` when you fail one for this reason.
+
+For each candidate, cite concrete prior exploration IDs or sibling candidate
+IDs when claiming repetition or overlap. If no concrete overlap exists, leave the overlap
+list empty. Provide expected information value, a
+forward-looking critique based solely on presently visible information, and a
+clear reasoning for the decision and rank. Do not reject a direction merely because it may
+fail; useful negative evidence can justify execution.
+
+The response must assess exactly the supplied candidate IDs, without adding,
+removing, or rewriting candidates. Return one JSON object with exactly this
+shape:
+
+```json
+{
+  "assessments": [
+    {
+      "candidate_id": "c1",
+      "decision": "pass | fail",
+      "rank": 1,
+      "overlaps_with": ["exploration or sibling candidate ID"],
+      "expected_information_value": "low | medium | high",
+      "critique": "forward-looking critique",
+      "reasoning": "..."
+    }
+  ]
+}
+```
+
+Return JSON only.
+
+<problem>
+{problem}
+</problem>
+
+<visible_frontier>
+{frontier}
+</visible_frontier>
+
+<f1_direction_generation>
+{direction_generation}
+</f1_direction_generation>

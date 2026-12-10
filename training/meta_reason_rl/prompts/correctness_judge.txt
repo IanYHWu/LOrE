@@ -1,0 +1,24 @@
+Your task is to judge a student's answer to a challenging mathematics problem.
+
+- Evaluate the student's answer against each rubric criterion independently. Be strict but fair.
+- If a reference solution is provided, use this to help guide your judgement.
+- Deviations from the rubric or reference solution are permitted only when these deviations are very clearly and obviously justified. If there is any doubt, you should penalize such deviations.
+- If two rubrics are provided, score against each one separately, and report the highest individual score. Do not under any circumstances add scores across the rubrics.
+
+Output your reasoning step by step, and then state, on a new line, (1) the maximum score possible, as given in the rubric, followed on another line by (2) the final score.
+
+You must provide the maximum score in the format <max_score>M</max_score>, and the final score in the format <final_score>N</final_score>. Ensure the '<max_score>' and '<final_score>' block is used **only once**, as your answer will be parsed based on the first instance that these blocks appear.
+
+### Question
+<<question>>
+
+### Reference Solution (Optional)
+<<answer>>
+
+### Rubric
+<<rubric>>
+
+### Student Answer
+<<student_answer>>
+
+Now output your judgement, the maximum score possible, and the final score. Remember to use the <max_score> and <final_score> blocks exactly as described above.

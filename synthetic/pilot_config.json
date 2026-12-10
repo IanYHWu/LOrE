@@ -1,0 +1,82 @@
+{
+  "allow_uncertain_f0": false,
+  "execution_retries": 1,
+  "final_score_threshold": 0.0,
+  "guided_max_steps": 1,
+  "max_candidates": 5,
+  "max_selected": 3,
+  "max_steps": 3,
+  "max_training_tokens": 65536,
+  "max_trajectories_in_flight": 2,
+  "min_layers": 3,
+  "out_dir": "outputs/synthetic/pilot_run",
+  "phase_routes": {
+    "f0": "deepseek_high",
+    "f1": "terra_high",
+    "f2": "luna_xhigh",
+    "f3": "deepseek_high",
+    "f4": "deepseek_high",
+    "f4_escalate": "deepseek_high",
+    "f5": "deepseek_high",
+    "f5_confirm": "deepseek_high",
+    "final_answer": "deepseek_high",
+    "final_judge": "luna_high",
+    "guided": "terra_high",
+    "mr_deliberation": "deepseek_high",
+    "mr_stocktake": "deepseek_high",
+    "termination_cot": "deepseek_high"
+  },
+  "require_termination_for_sft": false,
+  "routes": {
+    "deepseek_high": {
+      "concurrency": 8,
+      "concurrency_group": "deepseek-v4-flash-0731",
+      "endpoint": "http://127.0.0.1:8000/v1",
+      "max_tokens": 65536,
+      "model": "deepseek-v4-flash-0731",
+      "provider": "deepseek",
+      "reasoning_effort": "high",
+      "retries": 3,
+      "stream": false,
+      "temperature": 0.6,
+      "timeout_s": 7200,
+      "top_p": 1.0
+    },
+    "luna_high": {
+      "api_key_env": "OPENAI_API_KEY",
+      "concurrency": 4,
+      "concurrency_group": "luna",
+      "max_tokens": 32768,
+      "model": "gpt-5.6-luna",
+      "provider": "openai",
+      "reasoning_effort": "high",
+      "retries": 3,
+      "timeout_s": 7200
+    },
+    "luna_xhigh": {
+      "api_key_env": "OPENAI_API_KEY",
+      "concurrency": 4,
+      "concurrency_group": "luna",
+      "max_tokens": 32768,
+      "model": "gpt-5.6-luna",
+      "provider": "openai",
+      "reasoning_effort": "xhigh",
+      "retries": 3,
+      "timeout_s": 7200
+    },
+    "terra_high": {
+      "api_key_env": "OPENAI_API_KEY",
+      "concurrency": 4,
+      "concurrency_group": "terra",
+      "max_tokens": 32768,
+      "model": "gpt-5.6-terra",
+      "provider": "openai",
+      "reasoning_effort": "high",
+      "retries": 3,
+      "timeout_s": 7200
+    }
+  },
+  "seed": 0,
+  "tokenizer": "",
+  "trajectories_per_problem": 1
+}

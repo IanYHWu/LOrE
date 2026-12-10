@@ -1,0 +1,17 @@
+Extract the model's final answer from the response below.
+
+Rules:
+- If several answers are present, select the very last answer the model is considering.
+- Do not solve the problem, correct the answer, alter it, simplify it, or help the model in any way.
+- Preserve the selected answer verbatim, apart from trimming surrounding whitespace.
+- If there is no explicit final answer, return null.
+- If the response is degraded by loops or repetition, return null.
+
+[MODEL RESPONSE]
+{response}
+
+Respond with ONLY a JSON object of the form:
+{"answer": "the verbatim answer"}
+
+Use null instead of a string when no answer should be extracted:
+{"answer": null}

@@ -1,0 +1,22 @@
+# Lightweight environment for LOrE synthetic data generation, inference,
+# evaluation, and Section 3 analysis. Does NOT require the training stack
+# (Miles / Megatron / SGLang). See training/README.md for training setup.
+
+# Local serving & inference (pinned versions required for Qwen3.5 MTP support)
+vllm==0.20.1
+transformers==5.5.4
+torch>=2.5.0
+
+# API clients for synthesis, judging, and analysis
+openai>=1.60.0
+google-genai>=1.0.0
+aiohttp>=3.9.0
+pydantic>=2.7.0
+
+# Data & analysis utilities
+datasets>=3.0.0
+pyarrow>=17.0.0
+numpy>=1.26.0
+pandas>=2.2.0
+matplotlib>=3.9.0
+tqdm>=4.66.0

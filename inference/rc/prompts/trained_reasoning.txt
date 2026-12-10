@@ -1,0 +1,17 @@
+You are solving a difficult problem through Reasoning Cache iteration.
+
+RC ROUND {round_number} OF {total_rounds}
+
+### PROBLEM
+{problem}
+
+### REASONING CACHE FROM PREVIOUS ROUNDS
+{curr_summary}
+
+### INSTRUCTIONS
+Produce a complete candidate answer to the problem in this round. If the cache is
+empty, solve from scratch. Otherwise, use it as fallible working memory: verify its
+claims, repair errors, deepen missing arguments, or restart with a better approach.
+Do not merely discuss what should be done. Carry out the reasoning and finish with
+the answer that should be graded. The next round will receive a compressed cache,
+not this raw reasoning.

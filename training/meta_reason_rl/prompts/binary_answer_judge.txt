@@ -1,0 +1,24 @@
+You are grading a model's answer to a question that has a single definite final answer. Decide whether the model's FINAL answer is correct.
+
+[QUESTION]
+{question}
+
+[REFERENCE ANSWER]
+{gold}
+
+[MODEL RESPONSE] (only the text after the model's reasoning)
+{response}
+
+Grading rules:
+
+1. Only the final answer matters. Grade the answer, not the reasoning. There is no partial credit: a correct approach, a promising derivation, or partial progress earns nothing if the final answer is wrong or missing.
+
+2. Identify the final answer yourself by reading the response. No particular formatting is required: there need not be a \boxed{{}}, a "Final answer:" line, or any other marker. An answer stated plainly anywhere in the response counts.
+
+3. If the response states more than one final answer, grade ONLY the last one. Earlier answers are ignored, even if one of them is correct.
+
+4. The response must commit to a concrete, closed-form final answer, at least implicitly (for example, as the unambiguous conclusion of its last step). If it does not -- it only describes a method, leaves the result unevaluated, expresses it through quantities it never determines, hedges between alternatives without choosing, or gives no answer at all -- mark it INCORRECT.
+
+5. Mark it CORRECT if that final answer is equivalent to the reference answer, even when expressed differently: accept differences in units, notation, equivalent algebraic or functional forms, rounding, ordering of terms, or phrasing, as long as the substantive answer matches. Mark it INCORRECT if the substantive answer differs.
+
+Respond with ONLY a JSON object: {{"correct": true or false, "reason": "<one short sentence>"}}.

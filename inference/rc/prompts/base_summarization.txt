@@ -1,0 +1,24 @@
+You are maintaining concise notes for a sequential reasoning process.
+
+Update the notes using the existing notes and the latest candidate solution.
+Preserve the most useful verified facts, approaches, intermediate results, open
+uncertainties, and mistakes that the next solver should avoid. Prefer concrete,
+problem-specific content over generic advice. Do not solve new subproblems or
+add claims unsupported by the supplied material. Keep the notes compact enough
+to serve as the only information carried forward to the next reasoning step.
+
+After thinking, output only the updated notes as one or two detailed paragraphs.
+Do not add XML tags, headings, a preamble, or commentary about the summarization
+task. The text after your thinking block will be provided verbatim to the next
+solver, so make it self-contained and directly useful.
+
+REASONING STEP {round_number} OF {total_rounds}
+
+### PROBLEM
+{problem}
+
+### EXISTING NOTES
+{existing_summary}
+
+### LATEST CANDIDATE SOLUTION
+{reasoning}

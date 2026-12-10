@@ -1,0 +1,16 @@
+Write a complete, standalone answer to the original problem using the strongest
+results currently available in the visible frontier. The reader will not see
+the exploration record.
+
+Reason carefully, reconcile conflicting or partial findings, and include every
+step needed for a rigorous solution. Do not refer to a frontier, branches,
+directions, layers, exploration IDs, hidden rubrics, or teacher guidance.
+Do not claim results that the available work does not support. If the frontier
+is incomplete, give the best defensible answer possible rather than discussing
+pipeline status.
+
+Problem:
+<<problem>>
+
+Visible frontier:
+<<frontier>>

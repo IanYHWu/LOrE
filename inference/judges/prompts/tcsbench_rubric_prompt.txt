@@ -1,0 +1,37 @@
+You are grading a candidate proof / solution against a rubric. The candidate has already finished its private chain-of-thought; you are only shown the final answer text.
+
+You will be given:
+1. The original problem.
+2. A reference answer (may be `None` if no reference is available — treat as authoritative when present).
+3. The grading rubric (an integer score out of some maximum).
+4. The candidate's final answer text.
+
+YOUR TASK
+=========
+Apply the rubric carefully to the candidate. Walk through each rubric item in order, decide how many points the candidate earned for that item, and briefly justify the decision (1-3 sentences, quoting or paraphrasing the candidate where relevant). If the rubric has Zero-Credit clauses, state explicitly whether any of them apply.
+
+After your per-item walkthrough, emit on its own line:
+
+  <score>N/M</score>
+
+— where `M` is the rubric's maximum and `N` is the points awarded to the candidate (0 ≤ N ≤ M). Read the rubric carefully to determine `M`. The score must equal the sum of points you awarded per item.
+
+Be calibrated. The candidate should not get full credit for a partial / sketchy / hand-wavy argument when the rubric expects a complete proof. Conversely, do not penalise stylistic choices that don't affect the proof.
+
+---
+
+PROBLEM
+=======
+{problem}
+
+REFERENCE ANSWER
+================
+{reference}
+
+RUBRIC
+======
+{rubric}
+
+CANDIDATE FINAL ANSWER
+======================
+{candidate}

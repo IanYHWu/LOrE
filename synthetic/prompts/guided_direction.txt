@@ -1,0 +1,70 @@
+Convert exactly one teacher-identified missing or insufficiently verified
+solution obligation into one natural, standalone next-step direction.
+
+The direction must be actionable using only the problem and visible frontier.
+It should close or test the specified gap without revealing that a rubric,
+reference answer, checklist, or teacher supplied it. Do not quote checklist
+language mechanically. Do not provide the answer or execute the direction.
+
+Return only the requested structured object. Include the direction, its
+`explore`, `develop`, or `verify` type, the visible target it addresses, and a
+brief natural rationale. The text must be suitable to show directly to an
+executor that will not see the teacher material.
+
+A `verify` direction is legal only when its target claim is already established
+in the visible frontier; name the exploration that established it in the
+target. A `develop` direction must likewise extend a visible exploration. When
+the visible frontier is empty, return an `explore` direction.
+
+The supplied status decides which of those the obligation actually needs, and
+the two cases are opposites:
+
+- `missing` or `partial` — the frontier does not yet establish the obligation.
+  Close the gap: the direction should establish what is absent.
+- `present` — the obligation is **already established**. Proposing work that
+  establishes it again is redundant, and an assessor will reject it as such,
+  which is the correct outcome. What is missing here is not the result but an
+  *independent check of it*: return a `verify` direction that challenges the
+  specific load-bearing claim named in the explanation, by a route that does
+  not reuse the argument which produced it. Name the exploration that
+  established the claim in the target.
+
+An obligation can be fully satisfied and still be nominated, because a solution
+nobody has checked from a second angle is not yet safe to stop on. Read the
+explanation for which claim carries the weight, and aim the check at that.
+
+If feedback from an earlier rescue attempt is supplied below, use it only to
+avoid repeating that proposal's concrete weakness. Form a fresh standalone
+direction; do not mention the earlier attempt, an assessor, or the feedback in
+the returned text.
+
+Return one JSON object with exactly this shape:
+
+```json
+{
+  "direction": "natural standalone next step",
+  "candidate_type": "explore | develop | verify",
+  "target": "visible uncertainty or gap",
+  "rationale": "why this step is useful now"
+}
+```
+
+Return JSON only.
+
+Problem:
+<<problem>>
+
+Visible frontier:
+<<frontier>>
+
+Single privileged obligation to translate:
+<<obligation>>
+
+Status of that obligation in the teacher audit:
+<<status>>
+
+Teacher explanation of why it remains open:
+<<diagnostic>>
+
+Feedback from an earlier rescue attempt:
+<<retry_feedback>>

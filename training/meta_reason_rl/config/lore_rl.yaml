@@ -1,0 +1,167 @@
+# Unified configuration for LOrE multi-turn orchestration RL (Miles backend).
+#
+# Matches the paper's Section 5 & Appendix N defaults:
+#   - CISPO (clip_ratio_low=10, clip_ratio_high=4), constant LR=1e-6, N=8 rollouts/prompt
+#   - Up to T=8 exploration turns, K=5 parallel directions per turn
+#   - Exploration bonus: +0.05 per progressing, non-redundant direction (capped at 0.25/turn)
+#     for the first 100 optimizer steps, then removed (outcome reward only).
+#     -> To DISABLE the exploration bonus entirely, set:
+#          meta_reasoning.direction_judge.enabled: false
+#          meta_reasoning.direction_judge.progress_bonus_per_direction: 0.0
+#   - Context buffer (trajectory prefix reuse): stores partial explorations up to 3 turns
+#     and samples starting depths uniformly from {0, 1, 2}.
+#     -> To DISABLE the context buffer entirely, set:
+#          meta_reasoning.buffer.enable: false
+
+actor_rollout_ref:
+  model:
+    path: ""
+  rollout:
+    prompt_length: 131072
+    response_length: 49152
+    temperature: 1.0
+    top_p: 1.0
+    top_k: -1
+    calculate_log_probs: true
+
+data:
+  train_files: null
+  val_files: null
+  apply_chat_template_kwargs:
+    return_dict: false
+
+trainer:
+  experiment_name: lore_rl
+  resume_mode: disable
+  save_freq: 0
+
+async_training:
+  trigger_parameter_sync_step: 2
+
+reward:
+  reward_kwargs:
+    use_dummy: false
+    dummy_seed: 0
+    judge:
+      endpoint_url: ${oc.env:JUDGE_ENDPOINT_URL,"https://api.openai.com/v1/chat/completions"}
+      model: ${oc.env:JUDGE_MODEL,gpt-5.6-luna}
+      api_key_env: LLM_JUDGE_API_KEY
+      reasoning_effort: high
+      max_output_tokens: 24576
+      temperature: 1.0
+      top_p: 1.0
+      max_tokens_param: max_completion_tokens
+      max_concurrency: 64
+      timeout_s: 180
+      max_retries: 3
+      on_error_score: 0.0
+      block_on_failure: true
+      block_retry_initial_s: 5.0
+      block_retry_max_s: 60.0
+      require_natural_end: true
+      correctness_prompt_path: null
+    binary_judge:
+      prompt_path: null
+      reasoning_effort: high
+      max_output_tokens: 24576
+
+meta_reasoning:
+  scaffold: lore
+  prompt_set: lore
+  e_prompt_set: same
+  train_on: mr
+  train_fa: true
+  max_layers: 8
+  max_directions_per_layer: 5
+  mr_max_tokens: 24576
+  e_max_tokens: 65536
+  fa_max_tokens: 49152
+  train_prompt_len: 131072
+  format_broken_reward: 0.0
+  short_penalty: 0.0
+  short_penalty_judge_reward_threshold: 1.0
+  adv_drop_std: false
+  default_score_type: rubric
+  use_dummy: false
+  dummy_seed: 0
+  dump_k: 4
+  dump_all_rollouts: false
+  dump_full_group_frac: 0.0
+  shaping_judge_group_frac: 1.0
+  dump_dir: ./outputs/rl_rollout_dumps
+
+  # Role ablation (Figure 9): [] trains both orchestrator (MR) and final answer (FA).
+  # Set [fa] to freeze FA and train only orchestration, or [mr] to freeze orchestration and train only FA.
+  frozen_roles: []
+
+  fa_format:
+    require_attribution: false
+    forbid_summary_tags: true
+
+  # -------------------------------------------------------------------------
+  # Exploration bonus regularizer (Section 5.1)
+  # To disable: set enabled=false and progress_bonus_per_direction=0.0
+  #             (or pass --disable-exploration-bonus to launch.py).
+  # -------------------------------------------------------------------------
+  direction_judge:
+    enabled: true
+    progress_bonus_per_direction: 0.05
+    progress_bonus_until_step: 100
+    max_bonus_directions: 5
+    frontier_redundancy_penalty: 0.0
+    within_layer_redundancy_penalty: 0.0
+    unproductive_penalty: 0.0
+    min_directions: 2
+    too_few_directions_penalty: 0.0
+    judge:
+      model: gpt-5.6-luna
+      prompt_path: null
+      reasoning_effort: medium
+      max_output_tokens: 8192
+      max_tokens_param: max_completion_tokens
+      temperature: null
+      top_p: null
+      max_concurrency: 32
+      parse_retries: 6
+
+  # -------------------------------------------------------------------------
+  # Context buffer / partial exploration reuse (Section 5.1)
+  # To disable: set enable=false (or pass --disable-buffer to launch.py).
+  # -------------------------------------------------------------------------
+  buffer:
+    enable: true
+    warmstart_path: null
+    uncovered: empty_prefix
+    max_sampled_step: 2
+    max_stored_depth: 3
+    max_per_problem: 8
+
+  # -------------------------------------------------------------------------
+  # Frozen external executor serving (vLLM + optional Qwen3.5 MTP)
+  # -------------------------------------------------------------------------
+  e_model:
+    model: ""
+    endpoint_url: ""
+    endpoints: []
+    temperature: 1.0
+    top_p: 1.0
+    max_output_tokens: 65536
+    max_tokens_param: max_tokens
+    max_concurrency: 64
+    timeout_s: 3600
+    sock_read_s: null
+    sock_connect_s: 120
+    stream: false
+    max_retries: 1
+    retry_backoff_s: 2.0
+    on_error_text: ""
+    block_on_failure: false
+    routing:
+      health_fail_threshold: 3
+      validator_fail_threshold: 5
+      validator_failover_max: 3
+      health_probe_interval_s: 15
+      health_recovery_successes: 2
+      stall_probe_after_s: 600
+      block_when_all_down: true
+      block_all_down_max_wait_s: 0

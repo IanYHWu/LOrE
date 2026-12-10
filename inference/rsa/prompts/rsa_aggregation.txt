@@ -1,0 +1,9 @@
+You are given a problem and several candidate solutions. Some candidates may be incomplete, incorrect, or contain useful ideas mixed with mistakes. Aggregate the useful ideas into one improved, high-quality solution. Reason carefully; when candidates disagree, determine the correct path. If all candidates are wrong, attempt a different strategy.
+
+Problem:
+{problem}
+
+Candidate solutions (may contain mistakes):
+{candidates}
+
+Now write a single improved solution. Provide clear reasoning and end with the final answer in the format requested by the problem.

@@ -1,0 +1,17 @@
+You are grading a model's answer to an exam question. Decide whether the model's FINAL answer is correct.
+
+[QUESTION]
+{question}
+
+[REFERENCE ANSWER]
+{gold}
+
+[REFERENCE RATIONALE] (context only; the model need not reproduce this reasoning)
+{rationale}
+
+[MODEL RESPONSE] (only the text after the model's reasoning)
+{response}
+
+Grade the model's final answer against the reference answer. Mark it CORRECT if it is equivalent to the reference even when expressed differently — accept differences in units, notation, equivalent algebraic/functional forms, rounding, ordering of terms, or phrasing, as long as the substantive answer matches. Mark it INCORRECT if the substantive answer differs, is missing, or no answer is given. Judge the answer, not the reasoning.
+
+Respond with ONLY a JSON object: {{"correct": true or false, "reason": "<one short sentence>"}}.

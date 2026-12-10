@@ -1,0 +1,31 @@
+An AI system works on a research-level math problem in rounds. In each round an ORCHESTRATOR issues several directions, and EXECUTORS carry them out and write reports. Below are all the directions of ONE round.
+
+Each direction pursues or checks an IDEA. Your task is to write down that idea for every direction. You are not given the answer and do not see what happened next: do not judge whether anything is correct or promising.
+
+WHAT AN IDEA IS
+- goal (<=35 words): what the direction asks to be established, in mathematical terms.
+- commitment (<=40 words): the specific claim the idea relies on, stated outright. This is the part that could be wrong and that, if wrong, would make most of the direction fail or be pointless: a claim to prove or use, a substantive assumption, model, reduction or reading of the problem, or an explicit target (a stated bound, value, order of growth or theorem, even if the method is open).
+  Not commitments: definitions, standard facts, restating the problem, naming a general method or tool, examples used for comparison, and hypotheses adopted only for a case split or a proof by contradiction.
+  If the direction asks an open question with no specific claim (e.g. "find a suitable bound"), write "none".
+- approach (<=40 words): the method or source of evidence the direction asks for.
+
+LABELS
+- source: OWN if the direction states the commitment itself; ADOPTED if it builds on a specific claim from an earlier report; NONE if there is no commitment.
+- mode: PURSUE if the direction's main purpose is to develop, prove, extend or use its commitment (or, with no commitment, to open or continue a line of work); CHECK if its main purpose is to verify, audit, test or try to refute earlier work. "Prove or refute", "determine whether ... holds" and "verify, and if correct extend" are CHECK.
+
+RULES
+- Be faithful to the direction. Earlier reports are given only so you can look up what a direction refers to (e.g. "the lemma of Exploration 2b"). Never add a claim that appears only in a report and that the direction does not call on.
+- Support the commitment with quotes copied verbatim: direction_quote from the direction (the words that state or call on the commitment) and, for ADOPTED, report_quote from the report that states it. Use "" when not applicable.
+- Write goal, commitment and approach neutrally and self-contained: no round numbers, no labels such as "Exploration 2b", and nothing about how earlier work went (new, failed, proved, doubted). Quotes may contain labels.
+
+===== PROBLEM =====
+<<problem>>
+
+===== EARLIER REPORTS (look-up only) =====
+<<reports>>
+
+===== DIRECTIONS OF THIS ROUND =====
+<<directions>>
+
+Return ONLY a JSON object covering every direction:
+{"directions": [{"n": 1, "goal": "", "commitment": "", "approach": "", "source": "OWN", "mode": "PURSUE", "direction_quote": "", "report_quote": ""}]}

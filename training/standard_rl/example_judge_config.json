@@ -1,0 +1,27 @@
+{
+  "model": "gpt-5.6-luna",
+  "endpoint_url": "https://api.openai.com/v1/chat/completions",
+  "api_key_env": "LLM_JUDGE_API_KEY",
+  "reasoning_effort": "high",
+  "max_output_tokens": 24576,
+  "max_concurrency": 64,
+  "timeout_s": 180,
+  "max_attempts": 3,
+  "block_on_failure": true,
+  "max_input_tokens": 32768,
+  "answer_parser_path": "training.meta_reason_rl.fa_format.read_fa_lenient",
+  "judges": {
+    "rubric": {
+      "factory": "training.standard_rl.judge.make_rubric_judge",
+      "config": {
+        "correctness_prompt_path": "training/meta_reason_rl/prompts/correctness_judge.txt"
+      }
+    },
+    "binary": {
+      "factory": "training.standard_rl.judge.make_binary_judge",
+      "config": {
+        "prompt_path": "training/meta_reason_rl/prompts/binary_answer_judge.txt"
+      }
+    }
+  }
+}

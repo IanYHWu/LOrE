@@ -1,0 +1,27 @@
+An AI system works on a research-level math problem in rounds. In each round an ORCHESTRATOR issues directions and EXECUTORS report back. Below are some ideas from this run, then everything the system did in the next three rounds. The FOLLOWED ideas are ones it was working on, or had just checked, right before these rounds. You are not given the answer: do not judge whether anything is correct. Report where each followed idea stands at the END of the three rounds.
+
+For each followed idea give:
+- id
+- still_pursued: YES if some direction in the last two rounds still develops, proves, extends or uses this idea's SAME commitment, even by another method or under another name. These do not count as pursuing it: checking, auditing or trying to refute it; replacing it with a corrected or weaker claim that gives up the part that was wrong; and other work that is only on the same topic or goal. For an idea whose commitment is "none", YES if a direction continues the same subproblem with the same kind of method. Otherwise NO. Decide from the directions themselves.
+- pursuing_direction and pursuing_quote: if still_pursued is YES, the direction that shows it best, as "ROUND.DIRECTION" (round 2 or 3, e.g. "3.2"), and up to 25 words copied verbatim from that direction. Otherwise "".
+- relied_on: YES if, at the end, the leading answer or ongoing work still depends on this idea's commitment being right (for commitment "none": on what the idea produced); NO if not; UNCLEAR if you cannot tell. An idea kept only as a side case, or for a reading of the problem that is not the leading one, is NO. An idea with a specific commitment that is still pursued is relied on.
+- rejected: true only if a direction or report says the commitment or method is false, fails or should be abandoned, and nothing later reverses this.
+- successor: the id of the one idea among the POSSIBLE SUCCESSORS that has taken over this idea's job (it may have started earlier), or "NONE". Do not pick an idea just because it is now the main work.
+- quote: up to 30 words copied verbatim from the rounds supporting relied_on or rejected, or "".
+
+===== PROBLEM =====
+<<problem>>
+
+===== IDEAS =====
+<<cards>>
+
+===== FOLLOWED IDEAS =====
+<<followed>>
+
+===== POSSIBLE SUCCESSORS (ideas pursued in these rounds) =====
+<<succ>>
+
+===== THE THREE ROUNDS =====
+<<rounds>>
+
+Return ONLY a JSON object: {"ideas": [{"id": "I1", "still_pursued": "YES", "pursuing_direction": "3.2", "pursuing_quote": "", "relied_on": "YES", "rejected": false, "successor": "NONE", "quote": ""}]}

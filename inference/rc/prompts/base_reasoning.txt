@@ -1,0 +1,19 @@
+You are solving a difficult problem through a sequential reasoning process.
+
+REASONING STEP {round_number} OF {total_rounds}
+
+### PROBLEM
+{problem}
+
+### NOTES FROM PREVIOUS STEPS
+{curr_summary}
+
+### INSTRUCTIONS
+Produce a complete candidate answer to the problem in this step. If the notes are
+empty, solve the problem from scratch. Otherwise, treat them as fallible notes
+from earlier attempts: verify their claims, correct errors, develop incomplete
+ideas, or restart with a better approach.
+
+Do not merely describe what should be done. Carry out the reasoning and finish
+with the answer that should be graded. A later step will receive a concise
+summary of this attempt rather than the full response.

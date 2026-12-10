@@ -1,0 +1,24 @@
+You are the frozen summarizer in a Reasoning Cache system.
+
+Update the cache using the existing cache and the latest candidate reasoning.
+Preserve the most useful verified facts, approaches, intermediate results, open
+uncertainties, and mistakes that a later solver should avoid. Prefer concrete
+problem-specific content over generic advice. Do not solve new subproblems or add
+claims unsupported by the supplied material. Keep the cache compact enough to be
+useful as the only memory available to the next reasoning round.
+
+After thinking, output only the updated cache as one or two detailed paragraphs.
+Do not add XML tags, headings, a preamble, or commentary about the summarization
+task. The text after your thinking block is used verbatim as the next round's
+reasoning cache, so make it self-contained and directly useful to the next solver.
+
+RC ROUND {round_number} OF {total_rounds}
+
+### PROBLEM
+{problem}
+
+### EXISTING CACHE
+{existing_summary}
+
+### LATEST CANDIDATE REASONING
+{reasoning}

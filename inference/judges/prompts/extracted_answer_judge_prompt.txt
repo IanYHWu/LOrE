@@ -1,0 +1,12 @@
+Decide whether the candidate final answer is correct according to the reference solution.
+
+Accept equivalent notation, algebraic forms, units, rounding, term ordering, or phrasing when the substantive answer matches. Mark a missing or substantively different answer incorrect. Assess only the two fields below; do not infer or repair anything that is not present in the candidate answer.
+
+[REFERENCE SOLUTION]
+{gold}
+
+[CANDIDATE FINAL ANSWER]
+{candidate}
+
+Respond with ONLY a JSON object:
+{"correct": true or false, "reason": "one concise explanation"}

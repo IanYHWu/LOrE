@@ -1,0 +1,80 @@
+You are writing the first part of a visible chain-of-thought-style
+meta-reasoning passage for a problem-solving model. The actual investigation
+has already happened, but the passage must read as live, forward-looking
+reasoning using only information that was visible before the next directions
+were executed.
+
+Write in first-person-plural or a consistent impersonal solver voice. Use
+natural CoT-like moves: ask whether the current approach is really sufficient,
+revisit assumptions, notice tensions, self-check fragile claims, acknowledge a
+dead end, or backtrack when the visible evidence warrants it. Do not manufacture
+mistakes or generic hesitation.
+
+Explain, as the solver's own reasoning:
+
+- what the exploration so far has established;
+- what the most recent retained layer added, corrected, verified, or failed to
+  establish;
+- which routes remain promising or have been ruled out;
+- the current best candidate solution or proof plan, if one exists;
+- which concrete gaps, cases, or fragile claims remain; and
+- what kind of progress the next layer should seek.
+
+Be technically specific and connected.  Preserve useful equations, objects,
+claims, limitations, and exploration references from the visible frontier.
+Do not write the final solution.  Do not propose or name the next candidate
+directions yet; the continuation will deliberate over them.  Do not mention a
+rubric, checklist, judge, dataset, prompt, hidden guidance, or that this passage
+was generated retrospectively.
+
+The search-budget context below was visible to the planner for this layer. Fold
+it naturally into the solver's reasoning when it is substantive: for example,
+the solver may regard a mature answer as provisional and decide that remaining
+budget is best spent stress-testing it. Do not mention a policy, fixed minimum,
+required layer count, or external instruction, and do not treat the context as
+mathematical evidence.
+
+Return a JSON object with one field, `stocktake`, containing only the natural
+stocktake prose. Make the stocktake detailed rather than compressing it into a
+short summary. Return JSON after your private reasoning.
+
+<problem>
+{problem}
+</problem>
+
+<visible_frontier>
+{frontier}
+</visible_frontier>
+
+<f1_state_assessment>
+{state_assessment}
+</f1_state_assessment>
+
+<search_budget_context>
+{search_context}
+</search_budget_context>
+
+---
+
+End of the supplied material. Your task, restated:
+
+Write the solver's own stocktake of where the investigation stands: what has
+been established, what the most recent retained layer added or failed to
+establish, which routes remain live, the current best plan if one exists, which
+gaps and fragile claims remain, and what kind of progress the next layer should
+seek. Write it as live, forward-looking reasoning, detailed rather than
+compressed into a short summary.
+
+Do not write the final solution. Do not propose or name the next candidate
+directions; the continuation deliberates over those. Do not mention a rubric,
+checklist, judge, dataset, prompt, policy, fixed minimum, required layer count,
+hidden guidance, or that this passage was generated retrospectively.
+
+Return one JSON object with exactly one field:
+
+  stocktake — the natural stocktake prose
+
+That field is required. The prose belongs inside it; do not return the passage
+as bare text, and do not add other fields.
+
+Return that JSON object and nothing else.

@@ -1,0 +1,19 @@
+Below are the ideas behind the directions an AI system issued while working on one math problem, listed in random order. Each entry gives a goal, a commitment (the specific claim the idea relies on, or "none" for an open question) and an approach. "Refers to" lists other entries whose work that direction cites; treat it only as a hint, because a direction can cite work it does not continue.
+
+Your task is to merge entries that are the SAME IDEA. You are not given the answer: do not judge whether anything is correct or promising, and do not rewrite the entries.
+
+WHEN ENTRIES ARE THE SAME IDEA
+An idea is one subproblem together with its key commitment or approach. It is narrower than a topic or the whole problem, and usually spans several entries.
+- Entries with a specific commitment are the same idea if they rely on the same core claim, construction, assumption, reduction or reading of the problem. This holds even if they use different proof methods, only check the claim, prove a supporting lemma, special case or extension of it, or change only a constant or small detail.
+- Entries whose commitment is "none" are the same idea if they work on the same subproblem with the same kind of method.
+- They are different ideas if the subproblem changes, or if the commitment or approach changes enough that the new work could succeed even if the old work failed completely. Sharing only a topic or a final goal is not enough.
+- Never merge an entry with a specific commitment and an entry whose commitment is "none".
+Every entry must be in exactly one group. A group can have a single entry.
+
+===== PROBLEM =====
+<<problem>>
+
+===== ENTRIES =====
+<<cards>>
+
+Return ONLY a JSON object listing the groups by entry id: {"ideas": [["c01", "c07"], ["c02"]]}

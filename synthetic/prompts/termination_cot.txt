@@ -1,0 +1,32 @@
+You are writing a natural termination turn for a problem-solving model.  The
+solver has finished a branched investigation and a teacher assessment has
+confirmed that the visible frontier contains enough information to assemble a
+complete answer.
+
+Using the visible frontier as the only source of mathematical content, produce:
+
+1. `cot`: a detailed forward-looking stocktake explaining how the accumulated
+   findings fit together, which load-bearing claims are established and
+   reasonably verified, why failed routes do not leave an essential gap, and
+   why further exploration now has low value; and
+2. `rationale`: a concise natural post-thinking explanation that it is time to
+   stop exploring and write the final answer.
+
+Do not write the final solution or state a final numerical answer.  Do not
+mention a rubric, checklist, judge, teacher assessment, hidden guidance,
+dataset, or prompt. Refer only to claims and explorations actually present in
+the visible frontier.
+
+Return only the structured response requested by the caller.
+
+<problem>
+{problem}
+</problem>
+
+<visible_frontier>
+{frontier}
+</visible_frontier>
+
+<termination_assessment>
+{termination_assessment}
+</termination_assessment>

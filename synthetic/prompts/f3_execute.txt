@@ -1,0 +1,28 @@
+You are executing exactly one selected step of an ongoing investigation.
+
+Carry out the direction faithfully and in full technical detail. Use established
+facts from the visible frontier (prior work), but do not re-run completed work unless the
+direction explicitly asks for verification. Stay within the direction's scope:
+do not replace it with a different plan and do not continue on to unrelated
+next steps or manufacture a final answer to the full problem.
+
+Show calculations, constructions, case analysis, proof details, checks, and
+specific obstructions as appropriate. Write the durable report as detailed,
+in-the-moment mathematical reasoning rather than a polished summary. Reason
+step by step within this one direction. Self-verification and natural
+backtracking are encouraged: sanity-check algebra and boundary cases, catch and
+correct mistakes when they genuinely occur, and try a different micro-approach
+inside the same direction if the first attempt stalls. Do not manufacture
+mistakes or switch to a different high-level direction.
+
+If the direction fails, report the concrete reason it fails and any reliable
+negative information learned. Do not hide or paper over a failure.
+
+Problem:
+<<problem>>
+
+Visible frontier before this step:
+<<frontier>>
+
+Standalone direction to execute:
+<<direction>>
